@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Service | Angkringan Kito</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #000000; 
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            padding: 10px 15px;
+            display: block;
+            font-weight: 500;
+        }
+
+        nav ul li a.active {
+            color: #1d7bff; 
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .btn.login {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+
+        .btn.register {
+            background-color: #000000; 
+            color: white;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .header-content h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .admin-link {
+            color: #1d7bff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .admin-link i {
+            margin-right: 5px;
+        }
+
+        .reception-illustration {
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #eee;
+            margin: 20px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-box {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #1d7bff;
+        }
+
+        .info-box h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.3em;
+        }
+
+        .contact-item, .social-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-item i, .social-item i {
+            font-size: 1.2em;
+            margin-right: 10px;
+            color: #1d7bff;
+            width: 25px; 
+        }
+
+        .contact-hours, .service-hours {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        .service-box ul {
+            list-style: disc;
+            margin-left: 20px;
+            padding-left: 0;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .contact-form-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            flex-basis: 50%;
+            margin-right: 20px;
+        }
+
+        .form-illustration {
+            flex-basis: 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #1d7bff
+            ;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .btn.submit-btn {
+            background-color: #1d7bff;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1em;
+            width: auto;
+            display: block; 
+        }
+
+        @media (max-width: 900px) {
+            .top-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .reception-illustration {
+                margin-top: 20px;
+            }
+
+            .contact-form-section {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .form-container, .form-illustration {
+                flex-basis: 100%;
+                margin-right: 0;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+            }
+            nav ul {
+                margin: 10px 0;
+            }
+            .auth-buttons {
+                margin-top: 10px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Angkringan Kito</div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="semua menu.html">Semua menu</a></li>
+                <li><a href="contact service.html" class="active">contact & service</a></li>
+            </ul>
+        </nav>
+        <script>
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+    const authButtons = document.querySelector(".auth-buttons");
+
+
+    if (isLoggedIn === "true") {
+        authButtons.style.display = "none";
+    }
+</script>
+
+    </header>
+
+    <main class="container">
+        
+        <section class="top-section">
+            <div class="header-content">
+                <h1>Contact & Service</h1>
+                <p class="admin-link">
+                    <i class="fas fa-lock"></i>
+                    <span>Hubungi Admin</span>
+                </p>
+            </div>
+            <div class="reception-illustration">
+                 
+            </div>
+        </section>
+
+        <hr> <section class="info-grid">
+            
+            <div class="info-box contact-box">
+                <h3>Contact</h3>
+                <div class="contact-item whatsapp">
+                    <i class="fas fa-whatsapp"></i>
+                    <p>+62 898-090-2345 (klik chat)</p>
+                </div>
+                <div class="contact-item email">
+                    <i class="fas fa-envelope"></i>
+                    <p>angkringankito@gmail.com</p>
+                </div>
+                <div class="contact-hours">
+                    <p>Senin-Jumat: 08:00 - 23:00</p>
+                    <p>Sabtu-Minggu: 09:00 - 23:00</p>
+                </div>
+            </div>
+
+            <div class="info-box service-box">
+                <h3>Service</h3>
+                <p>Didukung Mentor di Bawah Jejeran Hospitality dari Panti Asuhan Tumbuh Kembang</p>
+                <ul>
+                    <li>Kami Siap Melayani Pesanan Anda (Resepsi, Tempat, Pusat Acara)</li>
+                    <li>Berkaitan Layanan Catering</li>
+                    <li>Feedback Menu</li>
+                </ul>
+                <div class="service-hours">
+                    <p>Konsultasi/Laporan Kritik & Saran:</p>
+                    <p>Setiap Hari: 08:00 - 23:00</p>
+                </div>
+            </div>
+
+            <div class="info-box social-box">
+                <h3>Social Media</h3>
+                <div class="social-item instagram">
+                    <i class="fab fa-instagram"></i>
+                    <p>@angkringan_kito</p>
+                </div>
+                <div class="social-item tiktok">
+                    <i class="fab fa-tiktok"></i>
+                    <p>@angkringan_kito</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="contact-form-section">
+            <div class="form-container">
+                <h2>Tuliskan Keluhan Anda Disini</h2>
+                <form action="#" method="POST">
+                    <input type="text" name="nama" placeholder="Nama Anda" required>
+                    <input type="email" name="email" placeholder="Email Anda" required>
+                    <input type="text" name="subjek" placeholder="Subjek/Judul Keluhan" required>
+                    <textarea name="pesan" placeholder="Tuliskan Pesan Anda Disini" rows="5" required></textarea>
+                    <button type="submit" class="btn submit-btn">Kirim</button>
+                </form>
+            </div>
+            <div class="form-illustration">
+                
+
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

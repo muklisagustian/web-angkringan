@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angkringan Kito - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hidden-page { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-lg flex flex-col">
+            <div class="p-6 border-b">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">AK</div>
+                    <div class="text-sm font-semibold text-gray-800">Admin Angkringan Kito</div>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2 flex-1">
+                <button onclick="showPage('dashboard')" id="menuDashboard" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg bg-blue-50 text-blue-600">
+                    <span>&#127968;</span><span>Dashboard</span>
+                </button>
+                <button onclick="showPage('pelanggan')" id="menuPelanggan" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <span>&#128101;</span><span>Data pelanggan</span>
+                </button>
+                <button onclick="showPage('pesanan')" id="menuPesanan" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <span>&#128203;</span><span>Daftar Pesanan</span>
+                </button>
+                <button onclick="showPage('stok')" id="menuStok" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <span>&#127869;</span><span>Stok Makanan</span>
+                </button>
+                <button onclick="showPage('laporan')" id="menuLaporan" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <span>&#128196;</span><span>Laporan</span>
+                </button>
+                <button onclick="handleLogout()" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <span>&#128682;</span><span>Log Out</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+                <h1 id="pageTitle" class="text-xl font-semibold text-gray-800">Dashboard</h1>
+                <button onclick="handleLogout()" class="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg">
+                    <span>&#128682;</span><span>Logout</span>
+                </button>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <!-- Dashboard Content -->
+                <div id="dashboardContent">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Total Pesanan</p>
+                                    <h3 class="text-2xl font-bold text-gray-800 mt-1">156</h3>
+                                </div>
+                                <div class="bg-blue-100 p-3 rounded-full">
+                                    <span class="text-2xl">&#128230;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Pelanggan</p>
+                                    <h3 class="text-2xl font-bold text-gray-800 mt-1">89</h3>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-full">
+                                    <span class="text-2xl">&#128101;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Pendapatan</p>
+                                    <h3 class="text-2xl font-bold text-gray-800 mt-1">Rp 2.5M</h3>
+                                </div>
+                                <div class="bg-yellow-100 p-3 rounded-full">
+                                    <span class="text-2xl">&#128176;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Menu Aktif</p>
+                                    <h3 class="text-2xl font-bold text-gray-800 mt-1">24</h3>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-full">
+                                    <span class="text-2xl">&#127869;</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold mb-4">Selamat Datang di Dashboard Angkringan Kito</h2>
+                        <p class="text-gray-600">Pilih menu di sidebar untuk mengelola data Anda.</p>
+                    </div>
+                </div>
+
+                <!-- Data Pelanggan Content -->
+                <div id="pelangganContent" class="hidden-page">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="&#128269; Cari pelanggan..." class="w-96 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg font-medium">Tambah Pelanggan</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">No</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Nama</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Email</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Telepon</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Status</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Tanggal</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customerTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Pesanan Content -->
+                <div id="pesananContent" class="hidden-page">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <p class="text-gray-500 text-sm mb-2">Yang makan di tempat</p>
+                            <h3 class="text-3xl font-bold text-gray-800">5</h3>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <p class="text-gray-500 text-sm mb-2">Stok makanan</p>
+                            <h3 class="text-3xl font-bold text-gray-800">25</h3>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <p class="text-gray-500 text-sm mb-2">Total Pemasukan</p>
+                            <h3 class="text-3xl font-bold text-gray-800">Rp 2.900.000</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-semibold">Data Pesanan</h2>
+                            <input type="text" id="searchOrderInput" onkeyup="handleOrderSearch()" placeholder="&#128269; Cari pesanan..." class="w-64 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-800 text-white">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Nama</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Makanan</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Jumlah</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Minuman</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Harga</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Pembayaran</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stok Makanan Content -->
+                <div id="stokContent" class="hidden-page">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-semibold">Stok Makanan</h2>
+                            <div class="flex items-center space-x-4">
+                                <input type="text" id="searchStokInput" onkeyup="handleStokSearch()" placeholder="&#128269; Cari makanan..." class="w-64 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg font-medium">Tambah Stok</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-800 text-white">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">No</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Nama</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Jenis</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Stok</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Harga</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Total</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stokTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laporan Content -->
+                <div id="laporanContent" class="hidden-page">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold mb-6">Laporan Keuangan</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Rentang Tanggal</label>
+                                <div class="flex space-x-2">
+                                    <input type="date" class="flex-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" value="2024-01-01">
+                                    <input type="date" class="flex-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" value="2024-12-31">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Bulan</label>
+                                <select class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <option>Januari</option>
+                                    <option>Februari</option>
+                                    <option selected>Desember</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tahun</label>
+                                <select class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <option>2023</option>
+                                    <option selected>2024</option>
+                                    <option>2025</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4 mb-8">
+                            <button class="px-6 py-2 bg-teal-500 hover:bg-teal-600 text-white rounded-lg font-medium">Kalender Hijri</button>
+                            <button class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium">Cari</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="border rounded-lg p-6">
+                                <h3 class="text-gray-600 font-medium mb-2">Penghasilan Tanggal 5-10</h3>
+                                <p class="text-sm text-gray-500 mb-2">Januari 2024</p>
+                                <p class="text-2xl font-bold text-gray-800">Rp 1.500.000</p>
+                            </div>
+                            <div class="border rounded-lg p-6">
+                                <h3 class="text-gray-600 font-medium mb-2">Penghasilan Perbulan</h3>
+                                <p class="text-sm text-gray-500 mb-2">Januari 2024</p>
+                                <p class="text-2xl font-bold text-gray-800">Rp 5.000.000</p>
+                            </div>
+                            <div class="border rounded-lg p-6">
+                                <h3 class="text-gray-600 font-medium mb-2">Penghasilan Pertahun</h3>
+                                <p class="text-sm text-gray-500 mb-2">2024</p>
+                                <p class="text-2xl font-bold text-gray-800">Rp 50.000.000</p>
+                            </div>
+                        </div>
+                        <button class="mt-6 px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium flex items-center space-x-2">
+                            <span>&#128229;</span>
+                            <span>Download Report</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const allCustomers = [
+            { id: 1, name: 'Muchlis agustian', email: 'muchlispali@email.com', phone: '081234567890', status: 'Aktif', date: '15 Jan 2024' },
+            { id: 2, name: 'Ekin pancing', email: 'ekin@email.com', phone: '081234567891', status: 'Baru', date: '18 Jan 2024' },
+            { id: 3, name: 'oka iyan', email: 'oka33@email.com', phone: '081234567892', status: 'Aktif', date: '10 Jan 2024' },
+            { id: 4, name: 'aldi padri', email: 'aldigacor44@email.com', phone: '081234567893', status: 'Aktif', date: '12 Jan 2024' },
+            { id: 5, name: 'Eko Susanto', email: 'eko@email.com', phone: '081234567894', status: 'Tidak Aktif', date: '05 Jan 2024' }
+        ];
+
+        const allOrders = [
+            { nama: 'alex', makanan: 'Mie Goreng', jumlah: 2, minuman: 'Air Putih', harga: 'Rp 25.000', pembayaran: 'Kredit', status: 'Lunas' },
+            { nama: 'muklis', makanan: 'Nasi Goreng', jumlah: 3, minuman: 'Es Teh', harga: 'Rp 45.000', pembayaran: 'Tunai', status: 'Lunas' },
+            { nama: 'Dina', makanan: 'Sate Ayam', jumlah: 1, minuman: 'Teh Anget', harga: 'Rp 15.000', pembayaran: 'Transfer', status: 'Belum' },
+            { nama: 'Vebi', makanan: 'Mie Rebus', jumlah: 2, minuman: 'Es Jeruk', harga: 'Rp 30.000', pembayaran: 'Tunai', status: 'Lunas' },
+            { nama: 'Via', makanan: 'Sate Telur', jumlah: 1, minuman: 'Es Teh', harga: 'Rp 12.000', pembayaran: 'Transfer', status: 'Belum' }
+        ];
+
+        const allStok = [
+            { foto: '&#127836;', nama: 'Indomie Goreng', jenis: 'Mie Instan', stok: '23 pcs', harga: 'Rp 3.500', total: '80.000' },
+            { foto: '&#129380;', nama: 'Teh Tarik', jenis: 'Minuman', stok: '15 pcs', harga: 'Rp 5.000', total: '75.000' },
+            { foto: '&#127830;', nama: 'Nasi bakar', jenis: 'Frozen Food', stok: '12 pcs', harga: 'Rp 8.000', total: '96.000' },
+            { foto: '&#129482;', nama: 'Nasi Goreng', jenis: 'Minuman', stok: '50 pcs', harga: 'Rp 2.000', total: '100.000' },
+            { foto: '&#127831;', nama: 'Bakso Bakar', jenis: 'Makanan', stok: '18 pcs', harga: 'Rp 12.000', total: '216.000' }
+        ];
+
+        function handleLogout() {
+            if (confirm('Yakin ingin logout?')) {
+                alert('Logout berhasil!');
+                window.location.href = 'login.html';
+            }
+        }
+
+        function showPage(page) {
+            ['dashboardContent', 'pelangganContent', 'pesananContent', 'stokContent', 'laporanContent'].forEach(id => 
+                document.getElementById(id).classList.add('hidden-page'));
+            ['menuDashboard', 'menuPelanggan', 'menuPesanan', 'menuStok', 'menuLaporan'].forEach(id => 
+                document.getElementById(id).className = 'w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50');
+
+            const pages = {
+                dashboard: { content: 'dashboardContent', menu: 'menuDashboard', title: 'Dashboard' },
+                pelanggan: { content: 'pelangganContent', menu: 'menuPelanggan', title: 'Data Pelanggan', render: () => renderTable(allCustomers) },
+                pesanan: { content: 'pesananContent', menu: 'menuPesanan', title: 'Daftar Pesanan', render: () => renderOrderTable(allOrders) },
+                stok: { content: 'stokContent', menu: 'menuStok', title: 'Stok Makanan', render: () => renderStokTable(allStok) },
+                laporan: { content: 'laporanContent', menu: 'menuLaporan', title: 'Laporan Penjualan' }
+            };
+
+            if (pages[page]) {
+                document.getElementById(pages[page].content).classList.remove('hidden-page');
+                document.getElementById(pages[page].menu).className = 'w-full flex items-center space-x-3 px-4 py-3 rounded-lg bg-blue-50 text-blue-600';
+                document.getElementById('pageTitle').textContent = pages[page].title;
+                if (pages[page].render) pages[page].render();
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('customerTable');
+            tbody.innerHTML = data.map((c, i) => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-4 text-sm">${i + 1}</td>
+                    <td class="px-4 py-4 text-sm font-medium">${c.name}</td>
+                    <td class="px-4 py-4 text-sm text-gray-600">${c.email}</td>
+                    <td class="px-4 py-4 text-sm text-gray-600">${c.phone}</td>
+                    <td class="px-4 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${
+                            c.status === 'Aktif' ? 'bg-green-100 text-green-700' : 
+                            c.status === 'Baru' ? 'bg-blue-100 text-blue-700' : 
+                            'bg-gray-100 text-gray-700'
+                        }">${c.status}</span>
+                    </td>
+                    <td class="px-4 py-4 text-sm text-gray-600">${c.date}</td>
+                    <td class="px-4 py-4">
+                        <button class="px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white text-xs rounded mr-2">Lihat</button>
+                        <button class="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white text-xs rounded">Ubah</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderOrderTable(data) {
+            const tbody = document.getElementById('orderTable');
+            tbody.innerHTML = data.map(o => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-4 text-sm">${o.nama}</td>
+                    <td class="px-4 py-4 text-sm">${o.makanan}</td>
+                    <td class="px-4 py-4 text-sm">${o.jumlah}</td>
+                    <td class="px-4 py-4 text-sm">${o.minuman}</td>
+                    <td class="px-4 py-4 text-sm font-medium">${o.harga}</td>
+                    <td class="px-4 py-4 text-sm">${o.pembayaran}</td>
+                    <td class="px-4 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${
+                            o.status === 'Lunas' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                        }">${o.status}</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderStokTable(data) {
+            const tbody = document.getElementById('stokTable');
+            tbody.innerHTML = data.map((s, i) => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-4 text-sm">${i + 1}</td>
+                    <td class="px-4 py-4 text-sm font-medium">${s.nama}</td>
+                    <td class="px-4 py-4 text-sm text-gray-600">${s.jenis}</td>
+                    <td class="px-4 py-4 text-sm">${s.stok}</td>
+                    <td class="px-4 py-4 text-sm font-medium">${s.harga}</td>
+                    <td class="px-4 py-4 text-sm font-medium">Rp ${s.total}</td>
+                    <td class="px-4 py-4">
+                        <button class="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white text-xs rounded mr-2">Edit</button>
+                        <button class="px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-xs rounded">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function handleSearch() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allCustomers.filter(c => 
+                c.name.toLowerCase().includes(search) || 
+                c.email.toLowerCase().includes(search) ||
+                c.phone.includes(search)
+            );
+            renderTable(filtered);
+        }
+
+        function handleOrderSearch() {
+            const search = document.getElementById('searchOrderInput').value.toLowerCase();
+            const filtered = allOrders.filter(o => 
+                o.nama.toLowerCase().includes(search) || 
+                o.makanan.toLowerCase().includes(search)
+            );
+            renderOrderTable(filtered);
+        }
+
+        function handleStokSearch() {
+            const search = document.getElementById('searchStokInput').value.toLowerCase();
+            const filtered = allStok.filter(s => 
+                s.nama.toLowerCase().includes(search) || 
+                s.jenis.toLowerCase().includes(search)
+            );
+            renderStokTable(filtered);
+        }
+    </script>
+</body>
+</html>

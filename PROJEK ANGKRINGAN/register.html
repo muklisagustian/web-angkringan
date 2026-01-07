@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Angkringan Kito</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #FFF6D5;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 380px;
+            margin: 40px auto;
+            background: #D9D9D9;
+            padding: 35px 25px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            margin-top: -5px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        h2 {
+            margin-top: 35px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .icon-right {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #41A852;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-register:hover {
+            background: #368a43;
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .success-msg {
+            color: #2e7d32;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .links {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .links a {
+            color: #444;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Angkringan kito</h1>
+        <div class="subtitle">pyo nongkrong bareng</div>
+
+        <h2>Selamat Mendaftar</h2>
+
+        <!-- Email -->
+        <label>Masukan Email</label>
+        <div class="input-wrapper">
+            <input type="email" id="email" class="input-box" placeholder="contoh@gmail.com">
+            <span class="icon-right">✉️</span>
+        </div>
+
+        <!-- Username -->
+        <label>Username</label>
+        <div class="input-wrapper">
+            <input type="text" id="username" class="input-box" placeholder="pilih username">
+            <span class="icon-right">👤</span>
+        </div>
+
+        <!-- Nama Lengkap -->
+        <label>Nama Lengkap</label>
+        <div class="input-wrapper">
+            <input type="text" id="fullname" class="input-box" placeholder="nama lengkap">
+            <span class="icon-right">📝</span>
+        </div>
+
+        <!-- No HP -->
+        <label>Nomor Handphone</label>
+        <div class="input-wrapper">
+            <input type="text" id="phone" class="input-box" placeholder="08xx xxxx xxxx">
+            <span class="icon-right">📱</span>
+        </div>
+
+        <!-- Alamat -->
+        <label>Masukan Alamat Saat ini</label>
+        <div class="input-wrapper">
+            <input type="text" id="address" class="input-box" placeholder="alamat lengkap">
+            <span class="icon-right">📍</span>
+        </div>
+
+        <!-- Password -->
+        <label>Masukan Password</label>
+        <div class="input-wrapper">
+            <input type="password" id="password" class="input-box" placeholder="minimal 6 karakter">
+            <span class="icon-right" onclick="togglePassword('password')">👁️</span>
+        </div>
+
+        <!-- Konfirmasi Password -->
+        <label>Konfirmasi Password</label>
+        <div class="input-wrapper">
+            <input type="password" id="confirmPassword" class="input-box" placeholder="ulangi password">
+            <span class="icon-right" onclick="togglePassword('confirmPassword')">👁️</span>
+        </div>
+
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="success-msg" id="successMsg"></div>
+
+        <button class="btn-register" onclick="handleRegister()">Register</button>
+
+        <div class="links">
+            <a href="index.html">Sudah Punya Akun? Login di sini</a>
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const icon = event.target;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                icon.textContent = '👁️';
+            }
+        }
+
+        function handleRegister() {
+            // Ambil semua input
+            const email = document.getElementById('email').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const fullname = document.getElementById('fullname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            const errorMsg = document.getElementById('errorMsg');
+            const successMsg = document.getElementById('successMsg');
+            
+            // Reset messages
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+
+            // Validasi: semua field harus diisi
+            if (!email || !username || !fullname || !phone || !address || !password || !confirmPassword) {
+                errorMsg.textContent = 'Semua field harus diisi!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Validasi email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMsg.textContent = 'Format email tidak valid!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Validasi username (minimal 3 karakter, tanpa spasi)
+            if (username.length < 3 || username.includes(' ')) {
+                errorMsg.textContent = 'Username minimal 3 karakter dan tanpa spasi!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Validasi password minimal 6 karakter
+            if (password.length < 6) {
+                errorMsg.textContent = 'Password minimal 6 karakter!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Validasi password match
+            if (password !== confirmPassword) {
+                errorMsg.textContent = 'Password tidak sama!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Validasi nomor HP
+            if (phone.length < 10 || !/^\d+$/.test(phone)) {
+                errorMsg.textContent = 'Nomor HP harus angka minimal 10 digit!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Simpan data user ke localStorage
+            const userData = {
+                email: email,
+                username: username,
+                fullname: fullname,
+                phone: phone,
+                address: address,
+                password: password,
+                role: 'pelanggan',
+                registeredAt: new Date().toISOString()
+            };
+
+            // Ambil data users yang sudah ada
+            let users = JSON.parse(localStorage.getItem('angkringanUsers') || '[]');
+            
+            // Cek apakah username atau email sudah terdaftar
+            const existingUser = users.find(u => u.username === username || u.email === email);
+            if (existingUser) {
+                errorMsg.textContent = 'Username atau email sudah terdaftar!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Tambahkan user baru
+            users.push(userData);
+            localStorage.setItem('angkringanUsers', JSON.stringify(users));
+
+            // Tampilkan pesan sukses
+            successMsg.textContent = 'Registrasi berhasil! Redirecting ke halaman login...';
+            successMsg.style.display = 'block';
+
+            // Redirect ke login setelah 2 detik
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>

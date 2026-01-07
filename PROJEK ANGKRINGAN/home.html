@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angkringan Kito</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2a6fdb;
+            --text-color-dark: #333;
+            --text-color-light: #fff;
+            --background-light: #fefcf1;
+            --background-dark: #4b4b4b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-color-dark);
+        }
+
+        /* NAVBAR */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: var(--text-color-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-color-dark);
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color-dark);
+            font-size: 16px;
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-icon {
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+            background: #f3f3f3;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-icon i {
+            color: var(--text-color-dark);
+        }
+
+        #cart-count {
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            display: none;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            background-image: url('https://i.ibb.co/L95H61C/hero-angkringan.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color-light);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 80px;
+            margin: 0;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        /* MENU SECTION */
+        .menu-section {
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            background-color: var(--text-color-light);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .menu-details {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: flex-end;
+        }
+
+        .menu-item h3 {
+            margin: 5px 0;
+        }
+
+        .menu-item p {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .tambahkan-btn {
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .tambahkan-btn:hover {
+            background-color: #1e5ab8;
+        }
+
+        /* TESTIMONI SECTION */
+        .testimoni-section {
+            padding: 40px 5%;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+
+        .testimoni-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .testimoni-card {
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: left;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .testimoni-card p {
+            line-height: 1.5;
+        }
+
+        .star-rating {
+            color: gold;
+            margin: 10px 0;
+        }
+
+        .customer-name {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* MODAL KERANJANG */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .cart-modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-cart {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-cart:hover {
+            color: black;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .qty-btn:hover {
+            background-color: #1e5ab8;
+        }
+
+        .remove-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .checkout-btn:hover {
+            background-color: #218838;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: var(--background-dark);
+            color: #ccc;
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            width: 30%;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .social-media {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .social-media a {
+            color: #ccc;
+            font-size: 20px;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .whatsapp-button i {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="logo-text">Angkringan Kito</div>
+        
+        <div class="nav-group">
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="semua menu.html">Semua Menu</a>
+                <a href="contact service.html">Contact & Service</a>
+            </nav>
+            
+            <div class="cart-icon" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+            
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Angkringan <br> Kito</h1>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2>MENU FAVORIT</h2>
+        <p>Angkringan Kito</p>
+
+        <div class="menu-grid" id="menuGrid1">
+            <!-- Menu favorit akan diisi oleh JavaScript -->
+        </div>
+
+        <div class="menu-grid" id="menuGrid2">
+            <!-- Menu favorit tambahan akan diisi oleh JavaScript -->
+        </div>
+    </section>
+
+    <section class="testimoni-section">
+        <h2>Testimoni Pelanggan</h2>
+
+        <div class="testimoni-grid">
+            <div class="testimoni-card">
+                <p>"Makan di Angkringan Kito selalu bikin ketagihan. Suasananya hangat, makanannya enak, dan harganya bersahabat."</p>
+                <div class="star-rating">★★★★☆</div>
+                <span class="customer-name">Aldika Ramadhan</span>
+            </div>
+
+            <div class="testimoni-card">
+                <p>"Murah, enak, dan bikin betah! Suasana angkringan paling cozy di kota."</p>
+                <div class="star-rating">★★★★☆</div>
+                <span class="customer-name">Desti Putri Amelia</span>
+            </div>
+
+            <div class="testimoni-card">
+                <p>"Rasa khas yang ngangenin. Datang sekali pasti balik lagi!"</p>
+                <div class="star-rating">★★★★☆</div>
+                <span class="customer-name">Oka Saputra</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Keranjang -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <span class="close-cart" onclick="closeCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems">
+                <!-- Items akan diisi oleh JavaScript -->
+            </div>
+            <div class="cart-total">
+                Total: <span id="totalPrice">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <footer id="contact" class="footer">
+        <div class="footer-col">
+            <h4>Angkringan Kito</h4>
+            <p>Tempat sederhana, rasa luar biasa. "Hangatnya kebersamaan, semangat sederhana datang di Angkringan Kito." Di sini, setiap suapan punya cerita. Angkringan Kito —tempat di mana rasa dan nostalgia bertemu!</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>Palembang, Plaju, Jl. Siliberanti Komp. Griya Indah Blok C No.33 (Samping Bengkel AJB)</p>
+            <p>Email: angkringankito@gmail.com</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Sosial Media & Jam Buka</h4>
+            <div class="social-media">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/muklisagstn_?igsh=dDkzNGZ0YWVpdDU1" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <a href="https://wa.me/6281273081197" class="whatsapp-button">
+                <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+            </a>
+            <p style="margin-top:15px;">⏰ 08.00 - 02.00 WIB (Setiap Hari)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data menu lengkap
+        const allMenuItems = [
+            { id: 1, name: "Sate Urat", price: 10000, image: "img/sate urat.png" },
+            { id: 2, name: "Kopi Jos", price: 8000, image: "img/kopi jos.png" },
+            { id: 3, name: "Sate Usus", price: 9000, image: "img/sate usus .png" },
+            { id: 4, name: "Pisang Keju + Coklat", price: 20000, image: "img/pisang keju.png" },
+            { id: 5, name: "Nasi Kuning", price: 8000, image: "img/nasi kucing.png" },
+            { id: 6, name: "Ekstra Jos + Susu", price: 7000, image: "img/ekstrajos.png" },
+            { id: 7, name: "Sate Telur Puyuh", price: 7000, image: "img/sate telur puyuh.png" },
+            { id: 8, name: "Matcha", price: 7000, image: "img/matcha.png" }
+        ];
+
+        // Keranjang belanja
+        let cart = [];
+
+        // Load cart dari localStorage saat halaman dimuat
+        window.onload = function() {
+            const savedCart = localStorage.getItem('angkringanCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+            renderMenu();
+            updateCartCount();
+            checkLoginStatus();
+        };
+
+        // Cek status login
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem("isLoggedIn");
+            const logoutBtn = document.getElementById("logoutBtn");
+            
+            if (isLoggedIn === "true") {
+                logoutBtn.style.display = "inline-block";
+            }
+        }
+
+        // Fungsi logout
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("isLoggedIn");
+            window.location.reload();
+        });
+
+        // Render menu items
+        function renderMenu() {
+            const menuGrid1 = document.getElementById('menuGrid1');
+            const menuGrid2 = document.getElementById('menuGrid2');
+            
+            menuGrid1.innerHTML = '';
+            menuGrid2.innerHTML = '';
+            
+            // 4 menu pertama
+            allMenuItems.slice(0, 4).forEach(item => {
+                const menuItem = createMenuItem(item);
+                menuGrid1.appendChild(menuItem);
+            });
+            
+            // 4 menu berikutnya
+            allMenuItems.slice(4, 8).forEach(item => {
+                const menuItem = createMenuItem(item);
+                menuGrid2.appendChild(menuItem);
+            });
+        }
+
+        // Buat elemen menu item
+        function createMenuItem(item) {
+            const menuItem = document.createElement('div');
+            menuItem.className = 'menu-item';
+            menuItem.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/220x120?text=${item.name}'">
+                <div class="menu-details">
+                    <h3>${item.name}</h3>
+                    <p>Rp.${item.price.toLocaleString('id-ID')}</p>
+                    <button class="tambahkan-btn" onclick="addToCart(${item.id})">Tambahkan</button>
+                </div>
+            `;
+            return menuItem;
+        }
+
+        // Tambah ke keranjang
+        function addToCart(itemId) {
+            const item = allMenuItems.find(m => m.id === itemId);
+            const existingItem = cart.find(c => c.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            saveCart();
+            updateCartCount();
+            
+            // Animasi feedback
+            alert(`${item.name} ditambahkan ke keranjang!`);
+        }
+
+        // Update jumlah item di icon keranjang
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // Simpan keranjang ke localStorage
+        function saveCart() {
+            localStorage.setItem('angkringanCart', JSON.stringify(cart));
+        }
+
+        // Buka modal keranjang
+        function openCart() {
+            renderCart();
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        // Tutup modal keranjang
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Render isi keranjang
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Keranjang kosong</div>';
+                document.getElementById('totalPrice').textContent = 'Rp 0';
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>Rp.${item.price.toLocaleString('id-ID')} x ${item.quantity}</p>
+                        <p><strong>Subtotal: Rp.${(item.price * item.quantity).toLocaleString('id-ID')}</strong></p>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="qty-btn" onclick="decreaseQuantity(${item.id})">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="increaseQuantity(${item.id})">+</button>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">Hapus</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            document.getElementById('totalPrice').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        // Tambah jumlah item
+        function increaseQuantity(itemId) {
+            const item = cart.find(c => c.id === itemId);
+            if (item) {
+                item.quantity += 1;
+                saveCart();
+                updateCartCount();
+                renderCart();
+            }
+        }
+
+        // Kurangi jumlah item
+        function decreaseQuantity(itemId) {
+            const item = cart.find(c => c.id === itemId);
+            if (item && item.quantity > 1) {
+                item.quantity -= 1;
+                saveCart();
+                updateCartCount();
+                renderCart();
+            }
+        }
+
+        // Hapus item dari keranjang
+        function removeFromCart(itemId) {
+            cart = cart.filter(c => c.id !== itemId);
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = `Terima kasih! Total belanja Anda: Rp ${total.toLocaleString('id-ID')}`;
+            
+            alert(message);
+            
+            // Kosongkan keranjang setelah checkout
+            cart = [];
+            saveCart();
+            updateCartCount();
+            closeCart();
+        }
+
+        // Tutup modal jika klik di luar
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        };
+    </script>
+
+</body>
+</html>

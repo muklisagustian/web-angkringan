@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angkringan Kito - Semua Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2a6fdb;
+            --text-color-dark: #333;
+            --text-color-light: #fff;
+            --background-light: #fefcf1;
+            --background-dark: #4b4b4b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-color-dark);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: var(--text-color-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-color-dark);
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color-dark);
+            font-size: 16px;
+            padding: 0 15px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-icon {
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-icon i {
+            color: var(--text-color-dark);
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .full-menu-section {
+            padding: 40px 5%;
+            text-align: center;
+            background-color: var(--background-light);
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .menu-item {
+            background-color: var(--text-color-light);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            width: 190px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .menu-details {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: flex-end;
+        }
+
+        .menu-details h3 {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .menu-details p {
+            margin: 5px 0 10px 0;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .tambahkan-btn {
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .tambahkan-btn:hover {
+            background-color: #1e5ab8;
+        }
+
+        /* Modal Keranjang */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .cart-modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-cart {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-cart:hover {
+            color: black;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .qty-btn:hover {
+            background-color: #1e5ab8;
+        }
+
+        .remove-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .checkout-btn:hover {
+            background-color: #218838;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        /* Modal Checkout */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .checkout-modal-content {
+            background-color: white;
+            margin: 3% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .checkout-form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-color-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .order-summary {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .order-summary h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary-color);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary-color);
+            background-color: #e6f0ff;
+        }
+
+        .payment-method i {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background-color: #6c757d;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn-confirm {
+            flex: 2;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn-confirm:hover {
+            background-color: #1e5ab8;
+        }
+
+        .footer {
+            background-color: var(--background-dark);
+            color: #ccc;
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            width: 30%;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            color: var(--text-color-light);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .social-media {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 20px;
+        }
+
+        .social-media a {
+            color: #ccc;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .whatsapp-button {
+            background-color: #25D366;
+            color: var(--text-color-light);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .whatsapp-button i {
+            margin-right: 8px;
+        }
+
+        /* QRIS Payment Screen */
+        .qris-payment {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .qris-payment h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .qris-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .qris-code {
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            border: 3px solid var(--primary-color);
+            border-radius: 10px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qris-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qris-info {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .qris-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .qris-instructions {
+            text-align: left;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+
+        .qris-instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .qris-instructions li {
+            margin: 8px 0;
+        }
+
+        .countdown-timer {
+            font-size: 18px;
+            color: #dc3545;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message i {
+            font-size: 64px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="logo-text">Angkringan Kito</div>
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="semua menu.html">Semua menu</a>
+            <a href="contact service.html">contact & service</a>
+        </nav>
+        <div class="cart-icon" onclick="openCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="full-menu-section">
+        <h2>Semua Menu Kami</h2>
+        <p>Angkringan Kito Menyajikan Berbagai Pilihan Makanan dan Minuman Terbaik.</p>
+        
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- Modal Keranjang -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <span class="close-cart" onclick="closeCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                Total: <span id="totalPrice">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="checkout-modal-content">
+            <span class="close-cart" onclick="closeCheckout()">&times;</span>
+            
+            <div id="checkoutForm">
+                <h2>Checkout Pelanggan</h2>
+                <p style="color: #666; margin-bottom: 20px;">Langkah 3 Dari 3 : Konfirmasi pesanan & Pembayaran</p>
+                
+                <div class="order-summary">
+                    <h3>Ringkasan pesanan anda</h3>
+                    <div id="orderSummary"></div>
+                    <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #ddd;">
+                        <strong>Total Biaya: <span id="checkoutTotal">Rp 0</span></strong>
+                    </div>
+                </div>
+
+                <h3>Informasi Pelanggan</h3>
+                <div class="checkout-form">
+                    <div class="form-group">
+                        <input type="text" id="customerName" placeholder="Masukan Nama" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" id="customerPhone" placeholder="Masukan Nomor WhatsApp Aktif" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="customerAddress" placeholder="Masukan Alamat" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="customerGender" placeholder="Masukan Gender" required>
+                    </div>
+
+                    <h3>Metode Pembayaran</h3>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <input type="checkbox" id="payment-qris" onclick="selectPayment('qris')" style="width: auto; margin-right: 10px;">
+                            Scan QRIS
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" id="payment-cod" onclick="selectPayment('cod')" style="width: auto; margin-right: 10px;">
+                            Bayar Saat Terima (COD)
+                        </label>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 30px;">
+                        <strong style="font-size: 18px;">Total Biaya : <span id="totalBiaya">Rp 600.000</span></strong>
+                    </div>
+
+                    <button class="btn-confirm" onclick="confirmOrder()" style="margin-top: 20px;">Konfirmasikan & Checkout</button>
+                </div>
+            </div>
+
+            <div id="qrisPayment" class="qris-payment">
+                <h2>Pembayaran QRIS</h2>
+                
+                <div class="qris-container">
+                    <p style="color: #666;">Scan QR Code ini untuk melakukan pembayaran</p>
+                    
+                    <div class="qris-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=00020101021226670016COM.NOBUBANK.WWW01189360050300000898740214545400089874030303UME51440014ID.CO.QRIS.WWW0215ID10221234567890303UME5204481253033605802ID5913ANGKRINGAN_KITO6015JAKARTA_SELATAN61051234062070703A0163044C5A" alt="QRIS Code" id="qrisImage">
+                    </div>
+                    
+                    <div class="qris-info">
+                        <p><strong>Merchant:</strong> Angkringan Kito</p>
+                        <div class="qris-amount">
+                            Total: <span id="qrisAmount">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="countdown-timer">
+                        Waktu pembayaran: <span id="countdown">15:00</span>
+                    </div>
+
+                    <div class="qris-instructions">
+                        <strong>Cara Pembayaran:</strong>
+                        <ol>
+                            <li>Buka aplikasi mobile banking atau e-wallet Anda (GoPay, OVO, DANA, ShopeePay, dll)</li>
+                            <li>Pilih menu "Scan QR" atau "QRIS"</li>
+                            <li>Arahkan kamera ke QR Code di atas</li>
+                            <li>Pastikan nominal sudah sesuai</li>
+                            <li>Konfirmasi pembayaran</li>
+                            <li>Klik tombol "Saya Sudah Bayar" setelah pembayaran berhasil</li>
+                        </ol>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn-cancel" onclick="cancelQRIS()">Batal</button>
+                        <button class="btn-confirm" onclick="confirmQRISPayment()">Saya Sudah Bayar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="successMessage" class="success-message">
+                <i class="fas fa-check-circle"></i>
+                <h2>Pesanan Berhasil!</h2>
+                <p>Terima kasih atas pesanan Anda.</p>
+                <p>Kami akan segera memproses pesanan Anda.</p>
+                <button class="btn-confirm" onclick="closeSuccessMessage()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-col">
+            <h4>Angkringan kito</h4>
+            <p>Tempat sederhana, rasa luar biasa. "Hangatnya kebersamaan, semangat sederhana datang di Angkringan Kito." Di sini, setiap suapan punya cerita. Angkringan Kito —tempat di mana rasa dan nostalgia bertemu!</p>
+        </div>
+        
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p class="contact-info">
+               Palembang, Plaju, Jl. Siliberanti Komp. Griya Indah Blok C No.33 (Samping Bengkel AJB)
+            </p>
+            <p>✉️ angkringankito@gmail.com</p>
+        </div>
+        
+        <div class="footer-col" style="text-align: right;">
+            <div class="social-media">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="operational-hours">
+                <p>⏰ 08.00 - 2.00 WIB (Setiap Hari)</p>
+            </div>
+            <a href="#" class="whatsapp-button">
+                <i class="fab fa-whatsapp"></i> Chat via Whatsapp
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: "nasi goreng", price: 15000, image: "img/nasi goreng.png" },
+            { id: 2, name: "sosis panjang", price: 8000, image: "img/sosis panjang.png" },
+            { id: 3, name: "nasi bakar", price: 13000, image: "img/nasi bakar.png" },
+            { id: 4, name: "chocolatos", price: 6000, image: "img/chocolatos.png" },
+            { id: 5, name: "teh tarik", price: 6000, image: "img/teh tarik.png" },
+            { id: 6, name: "bakso bakar", price: 10000, image: "img/bakso bakar.png" },
+            { id: 7, name: "kukubima+susu", price: 15000, image: "img/kuku bima.png" },
+            { id: 8, name: "Milo", price: 6000, image: "img/milo.png" },
+            { id: 9, name: "indomie goreng + telur", price: 15000, image: "img/indome.png" },
+            { id: 10, name: "sosis bintang", price: 8000, image: "img/sosi bintang.png" },
+            { id: 11, name: "jahe", price: 10000, image: "img/jahe.png" },
+            { id: 12, name: "teh manis", price: 5000, image: "img/teh manis.png" },
+            { id: 13, name: "Sate urat", price: 10000, image: "img/sate urat.png" },
+            { id: 14, name: "Kopi jos", price: 8000, image: "img/kopi jos.png" },
+            { id: 15, name: "Sate usus", price: 9000, image: "img/sate usus .png" },
+            { id: 16, name: "pisang keju+cokelat", price: 20000, image: "img/pisang keju.png" }
+        ];
+
+        let cart = [];
+        let selectedPayment = '';
+        let countdownInterval = null;
+
+        window.onload = function() {
+            const savedCart = localStorage.getItem('angkringanCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+            renderMenu();
+            updateCartCount();
+        };
+
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+            
+            menuItems.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/190x120?text=${item.name}'">
+                    <div class="menu-details">
+                        <h3>${item.name}</h3>
+                        <p>Rp.${item.price.toLocaleString('id-ID')}</p>
+                        <button class="tambahkan-btn" onclick="addToCart(${item.id})">Tambahkan</button>
+                    </div>
+                `;
+                menuGrid.appendChild(menuItem);
+            });
+        }
+
+        function addToCart(itemId) {
+            const item = menuItems.find(m => m.id === itemId);
+            const existingItem = cart.find(c => c.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            saveCart();
+            updateCartCount();
+            alert(`${item.name} ditambahkan ke keranjang!`);
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function saveCart() {
+            localStorage.setItem('angkringanCart', JSON.stringify(cart));
+        }
+
+        function openCart() {
+            renderCart();
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Keranjang kosong</div>';
+                document.getElementById('totalPrice').textContent = 'Rp 0';
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>Rp.${item.price.toLocaleString('id-ID')} x ${item.quantity}</p>
+                        <p><strong>Subtotal: Rp.${(item.price * item.quantity).toLocaleString('id-ID')}</strong></p>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="qty-btn" onclick="decreaseQuantity(${item.id})">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="increaseQuantity(${item.id})">+</button>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">Hapus</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            document.getElementById('totalPrice').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function increaseQuantity(itemId) {
+            const item = cart.find(c => c.id === itemId);
+            if (item) {
+                item.quantity += 1;
+                saveCart();
+                updateCartCount();
+                renderCart();
+            }
+        }
+
+        function decreaseQuantity(itemId) {
+            const item = cart.find(c => c.id === itemId);
+            if (item && item.quantity > 1) {
+                item.quantity -= 1;
+                saveCart();
+                updateCartCount();
+                renderCart();
+            }
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(c => c.id !== itemId);
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong!');
+                return;
+            }
+            
+            closeCart();
+            showCheckoutForm();
+        }
+
+        function showCheckoutForm() {
+            const orderSummary = document.getElementById('orderSummary');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            orderSummary.innerHTML = '';
+            let pesananNum = 1;
+            cart.forEach(item => {
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                orderItem.innerHTML = `
+                    <span>Pesanan ${pesananNum} : ${item.name} (${item.quantity} porsi)</span>
+                `;
+                orderSummary.appendChild(orderItem);
+                pesananNum++;
+            });
+            
+            document.getElementById('checkoutTotal').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            document.getElementById('totalBiaya').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            document.getElementById('checkoutForm').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('checkoutModal').style.display = 'block';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.getElementById('payment-qris').checked = (method === 'qris');
+            document.getElementById('payment-cod').checked = (method === 'cod');
+        }
+
+        function confirmOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const gender = document.getElementById('customerGender').value.trim();
+            
+            if (!name || !phone || !address || !gender) {
+                alert('Mohon lengkapi semua data pelanggan!');
+                return;
+            }
+            
+            if (!selectedPayment) {
+                alert('Mohon pilih metode pembayaran!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Jika pilih QRIS, tampilkan halaman scan QRIS
+            if (selectedPayment === 'qris') {
+                document.getElementById('checkoutForm').style.display = 'none';
+                document.getElementById('qrisPayment').style.display = 'block';
+                document.getElementById('qrisAmount').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+                startCountdown();
+            } else {
+                // Jika COD, langsung proses
+                processOrder();
+            }
+        }
+
+        function startCountdown() {
+            let timeLeft = 900; // 15 menit dalam detik
+            
+            countdownInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('countdown').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    alert('Waktu pembayaran habis! Silakan lakukan pemesanan ulang.');
+                    closeCheckout();
+                }
+                
+                timeLeft--;
+            }, 1000);
+        }
+
+        function cancelQRIS() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            document.getElementById('qrisPayment').style.display = 'none';
+            document.getElementById('checkoutForm').style.display = 'block';
+        }
+
+        function confirmQRISPayment() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            const confirmed = confirm('Apakah Anda yakin sudah melakukan pembayaran?');
+            if (confirmed) {
+                processOrder();
+            }
+        }
+
+        function processOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const gender = document.getElementById('customerGender').value.trim();
+            
+            const orderData = {
+                customer: {
+                    name: name,
+                    phone: phone,
+                    address: address,
+                    gender: gender
+                },
+                payment: selectedPayment,
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                timestamp: new Date().toISOString()
+            };
+            
+            console.log('Order submitted:', orderData);
+            
+            document.getElementById('checkoutForm').style.display = 'none';
+            document.getElementById('qrisPayment').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            cart = [];
+            saveCart();
+            updateCartCount();
+            
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerAddress').value = '';
+            document.getElementById('customerGender').value = '';
+            selectedPayment = '';
+        }
+
+        function closeSuccessMessage() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const cartModal = document.getElementById('cartModal');
+            const checkoutModal = document.getElementById('checkoutModal');
+            
+            if (event.target === cartModal) {
+                closeCart();
+            }
+            if (event.target === checkoutModal) {
+                closeCheckout();
+            }
+        };
+    </script>
+
+</body>
+</html>

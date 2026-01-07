@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang Belanja</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f5f5f5;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .cart-container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        background: #fafafa;
+        padding: 10px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+    }
+
+    .cart-item img {
+        width: 70px;
+        height: 70px;
+        border-radius: 6px;
+        margin-right: 15px;
+        object-fit: cover;
+    }
+
+    .info {
+        flex: 1;
+    }
+
+    .price {
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .delete-btn {
+        background: #ff5252;
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .total-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: #e8f0ff;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .checkout-btn {
+        margin-top: 15px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #2a6fdb;
+        color: white;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Keranjang Belanja</h1>
+
+<div class="cart-container" id="cart-container"></div>
+
+<script>
+    function loadCart() {
+        const container = document.getElementById("cart-container");
+        let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+        if (cart.length === 0) {
+            container.innerHTML = "<p>Keranjang masih kosong.</p>";
+            return;
+        }
+
+        let html = "";
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            total += item.price;
+
+            html += `
+                <div class="cart-item">
+                    <img src="${item.image}">
+                    <div class="info">
+                        <div>${item.name}</div>
+                        <div class="price">Rp ${item.price.toLocaleString()}</div>
+                    </div>
+                    <button class="delete-btn" onclick="removeItem(${index})">Hapus</button>
+                </div>
+            `;
+        });
+
+        html += `
+            <div class="total-box">
+                Total: Rp ${total.toLocaleString()}
+            </div>
+
+            <button class="checkout-btn">Checkout</button>
+        `;
+
+        container.innerHTML = html;
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+        cart.splice(index, 1);
+        localStorage.setItem("cartItems", JSON.stringify(cart));
+        loadCart(); // refresh tampilan
+    }
+
+    loadCart();
+</script>
+
+</body>
+</html>

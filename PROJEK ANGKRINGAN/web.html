@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMA Negeri 1 Lahat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .section { display: none; }
+        .section.active { display: block; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white text-2xl font-bold">
+                        📚
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">SMA Negeri 1 Lahat</h1>
+                        <p class="text-xs text-gray-600">Unggul dalam Prestasi</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex gap-1" id="desktopMenu"></nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">☰</button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <nav class="md:hidden mt-4 space-y-2 hidden" id="mobileMenu"></nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Beranda -->
+        <div id="beranda" class="section active">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-2xl p-8 md:p-12 mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">SMA Negeri 1 Lahat</h1>
+                <p class="text-xl md:text-2xl mb-6">Unggul dalam Prestasi, Berkarakter Mulia</p>
+                <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    Daftar Sekarang
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <div class="bg-blue-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-2xl">👥</div>
+                    <h3 class="text-xl font-bold mb-2">1.200+ Siswa</h3>
+                    <p class="text-gray-600">Siswa aktif yang berprestasi</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <div class="bg-green-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-2xl">🏆</div>
+                    <h3 class="text-xl font-bold mb-2">50+ Prestasi</h3>
+                    <p class="text-gray-600">Penghargaan tingkat nasional</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <div class="bg-purple-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-2xl">📖</div>
+                    <h3 class="text-xl font-bold mb-2">Akreditasi A</h3>
+                    <p class="text-gray-600">Standar pendidikan terbaik</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-4">Sambutan Kepala Sekolah</h2>
+                <div class="flex items-start gap-4">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full flex-shrink-0"></div>
+                    <div>
+                        <p class="text-gray-700 leading-relaxed mb-3">
+                            Selamat datang di website SMA Negeri 1 Lahat. Kami berkomitmen untuk memberikan pendidikan berkualitas yang tidak hanya fokus pada prestasi akademik, tetapi juga pembentukan karakter dan pengembangan potensi setiap siswa.
+                        </p>
+                        <p class="font-semibold">Drs. Ahmad Hidayat, M.Pd</p>
+                        <p class="text-gray-600 text-sm">Kepala Sekolah</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profil -->
+        <div id="profil" class="section">
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <h2 class="text-3xl font-bold mb-6">Profil Sekolah</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Visi</h3>
+                        <p class="text-gray-700 bg-blue-50 p-4 rounded-lg">
+                            Mewujudkan generasi yang unggul dalam prestasi, berkarakter mulia, dan berwawasan global pada tahun 2030
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Misi</h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex gap-2">➤ Menyelenggarakan pendidikan berkualitas berbasis kurikulum nasional</li>
+                            <li class="flex gap-2">➤ Mengembangkan potensi siswa melalui kegiatan intrakurikuler dan ekstrakurikuler</li>
+                            <li class="flex gap-2">➤ Menumbuhkan karakter religius, nasionalis, dan mandiri</li>
+                            <li class="flex gap-2">➤ Memanfaatkan teknologi dalam proses pembelajaran</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="font-semibold text-lg mb-3">Informasi Sekolah</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><span class="font-medium">NPSN:</span> 10504123</p>
+                            <p><span class="font-medium">Status:</span> Negeri</p>
+                            <p><span class="font-medium">Akreditasi:</span> A</p>
+                            <p><span class="font-medium">Kurikulum:</span> Kurikulum Merdeka</p>
+                            <p><span class="font-medium">Tahun Berdiri:</span> 1985</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="font-semibold text-lg mb-3">Fasilitas</h3>
+                        <div class="grid grid-cols-2 gap-2 text-sm">
+                            <div>✓ Lab Komputer</div>
+                            <div>✓ Lab IPA</div>
+                            <div>✓ Perpustakaan</div>
+                            <div>✓ Aula</div>
+                            <div>✓ Lapangan Olahraga</div>
+                            <div>✓ Masjid</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Program -->
+        <div id="program" class="section">
+            <h2 class="text-3xl font-bold mb-6">Program Unggulan</h2>
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-2">Kurikulum Merdeka</h3>
+                    <p class="text-gray-600">Pembelajaran berbasis kompetensi dan karakter</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-2">Ekstrakurikuler</h3>
+                    <p class="text-gray-600">Pengembangan bakat dan minat siswa</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-2">Program Digital</h3>
+                    <p class="text-gray-600">Pembelajaran berbasis teknologi modern</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-2">Bimbingan Konseling</h3>
+                    <p class="text-gray-600">Pendampingan psikologis dan akademik</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <h3 class="text-2xl font-bold mb-4">Ekstrakurikuler</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Pramuka</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">PMR</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Paskibra</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Basket</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Futsal</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Badminton</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Musik</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Tari</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Teater</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Robotika</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">English Club</div>
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg text-center font-medium">Jurnalistik</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prestasi -->
+        <div id="prestasi" class="section">
+            <h2 class="text-3xl font-bold mb-6">Prestasi Sekolah</h2>
+            <div class="grid gap-4">
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500 hover:shadow-lg transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">Juara 1 Olimpiade Matematika</h3>
+                            <p class="text-gray-600">Tingkat Provinsi</p>
+                        </div>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">2024</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500 hover:shadow-lg transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">Juara 2 Lomba Karya Ilmiah</h3>
+                            <p class="text-gray-600">Tingkat Nasional</p>
+                        </div>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">2024</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500 hover:shadow-lg transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">Juara 1 Basket Pelajar</h3>
+                            <p class="text-gray-600">Tingkat Kota</p>
+                        </div>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">2024</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500 hover:shadow-lg transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">Sekolah Adiwiyata</h3>
+                            <p class="text-gray-600">Tingkat Nasional</p>
+                        </div>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">2023</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agenda -->
+        <div id="agenda" class="section">
+            <h2 class="text-3xl font-bold mb-6">Agenda Kegiatan</h2>
+            <div class="grid gap-4">
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-100 px-4 py-2 rounded-lg text-center flex-shrink-0">
+                            <div class="text-2xl font-bold text-blue-600">15</div>
+                            <div class="text-sm text-blue-600">Jan</div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold mb-1">Ujian Tengah Semester</h3>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Akademik</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-100 px-4 py-2 rounded-lg text-center flex-shrink-0">
+                            <div class="text-2xl font-bold text-blue-600">20</div>
+                            <div class="text-sm text-blue-600">Jan</div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold mb-1">Class Meeting</h3>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Kegiatan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-100 px-4 py-2 rounded-lg text-center flex-shrink-0">
+                            <div class="text-2xl font-bold text-blue-600">1</div>
+                            <div class="text-sm text-blue-600">Feb</div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold mb-1">Peringatan Isra Mi'raj</h3>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700">Keagamaan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-100 px-4 py-2 rounded-lg text-center flex-shrink-0">
+                            <div class="text-2xl font-bold text-blue-600">10</div>
+                            <div class="text-sm text-blue-600">Feb</div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold mb-1">Penerimaan Raport</h3>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Akademik</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontak -->
+        <div id="kontak" class="section">
+            <h2 class="text-3xl font-bold mb-6">Hubungi Kami</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
+                    <h3 class="text-xl font-bold mb-4">Informasi Kontak</h3>
+                    
+                    <div class="flex items-start gap-3">
+                        <div class="text-blue-600 text-xl">📍</div>
+                        <div>
+                            <p class="font-semibold">Alamat</p>
+                            <p class="text-gray-600">Jl. Pendidikan No. 123, Lahat, Sumatera Selatan 31419</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="text-blue-600 text-xl">📞</div>
+                        <div>
+                            <p class="font-semibold">Telepon</p>
+                            <p class="text-gray-600">(0731) 123456</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="text-blue-600 text-xl">✉️</div>
+                        <div>
+                            <p class="font-semibold">Email</p>
+                            <p class="text-gray-600">info@sman1lahat.sch.id</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="text-blue-600 text-xl">🕐</div>
+                        <div>
+                            <p class="font-semibold">Jam Operasional</p>
+                            <p class="text-gray-600">Senin - Jumat: 07.00 - 16.00 WIB</p>
+                            <p class="text-gray-600">Sabtu: 07.00 - 12.00 WIB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold mb-4">Kirim Pesan</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
+                            <input type="text" id="nama" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Pesan</label>
+                            <textarea id="pesan" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button onclick="kirimPesan()" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Kirim Pesan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-3">SMA Negeri 1 Lahat</h3>
+                    <p class="text-gray-400 text-sm">
+                        Sekolah unggulan yang berkomitmen mencetak generasi berprestasi dan berkarakter.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-3">Link Cepat</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Portal PPDB</li>
+                        <li>E-Learning</li>
+                        <li>Portal Siswa</li>
+                        <li>Perpustakaan Digital</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-3">Media Sosial</h3>
+                    <div class="flex gap-3">
+                        <div class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center cursor-pointer hover:bg-blue-600 transition">FB</div>
+                        <div class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center cursor-pointer hover:bg-blue-400 transition">TW</div>
+                        <div class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center cursor-pointer hover:bg-pink-600 transition">IG</div>
+                        <div class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center cursor-pointer hover:bg-red-600 transition">YT</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-400">
+                © 2025 SMA Negeri 1 Lahat. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuItems = [
+            { id: 'beranda', label: 'Beranda', icon: '🏠' },
+            { id: 'profil', label: 'Profil', icon: '👥' },
+            { id: 'program', label: 'Program', icon: '📚' },
+            { id: 'prestasi', label: 'Prestasi', icon: '🏆' },
+            { id: 'agenda', label: 'Agenda', icon: '📅' },
+            { id: 'kontak', label: 'Kontak', icon: '📞' }
+        ];
+
+        function initMenus() {
+            const desktopMenu = document.getElementById('desktopMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            menuItems.forEach(item => {
+                const desktopBtn = document.createElement('button');
+                desktopBtn.textContent = item.label;
+                desktopBtn.className = 'px-4 py-2 rounded-lg font-medium transition text-gray-600 hover:bg-gray-100';
+                desktopBtn.onclick = () => changeSection(item.id);
+                desktopMenu.appendChild(desktopBtn);
+
+                const mobileBtn = document.createElement('button');
+                mobileBtn.innerHTML = `${item.icon} ${item.label}`;
+                mobileBtn.className = 'w-full flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition text-gray-600 hover:bg-gray-100';
+                mobileBtn.onclick = () => {
+                    changeSection(item.id);
+                    toggleMobileMenu();
+                };
+                mobileMenu.appendChild(mobileBtn);
+            });
+
+            updateActiveMenu('beranda');
+        }
+
+        function changeSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            updateActiveMenu(sectionId);
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveMenu(activeId) {
+            document.querySelectorAll('#desktopMenu button, #mobileMenu button').forEach(btn => {
+                if (btn.textContent.includes(menuItems.find(i => i.id === activeId)?.label)) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function kirimPesan() {
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const pesan = document.getElementById('pesan').value;
+            
+            if (nama && email && pesan) {
+                alert('Pesan berhasil dikirim!\n\nNama: ' + nama + '\nEmail: ' + email);
+                document.getElementById('nama').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('pesan').value = '';
+            } else {
+                alert('Mohon lengkapi semua field!');
+            }
+        }
+
+        initMenus();
+    </script>
+</body>
+</html>
